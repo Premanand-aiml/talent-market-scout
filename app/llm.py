@@ -30,7 +30,7 @@ def get_llm(temperature: float = 0.0) -> ChatOpenAI | None:
         max_retries=2,
         # OpenRouter recommends attribution headers; harmless for other providers.
         default_headers={
-            "HTTP-Referer": "https://github.com/talent-market-scout",
+            "HTTP-Referer": "https://github.com/Premanand-aiml/talent-market-scout",
             "X-Title": "Talent Market Scout Agent",
         },
     )

@@ -1,8 +1,14 @@
 # Talent Market Scout Agent
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://task1-sfn3.onrender.com)
+[![CI](https://github.com/Premanand-aiml/talent-market-scout/actions/workflows/ci.yml/badge.svg)](https://github.com/Premanand-aiml/talent-market-scout/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+
 An agentic AI workflow that turns a one-line hiring request (e.g. *"Data Analyst, Bangalore"*) into a grounded, structured **Talent Market Brief** built from **live Adzuna job postings**.
 
 Built with **LangGraph**, **LangChain**, **Pydantic** and an **OpenAI-compatible LLM API**. Python does the statistics; the LLM does the interpretation and tool calling.
+
+> **Live demo:** [task1-sfn3.onrender.com](https://task1-sfn3.onrender.com). Hosted on Render's free tier, so the first request may take up to a minute to wake.
 
 ---
 
@@ -103,7 +109,7 @@ A chain is linear. This task needs **branching** (clarify or not), **cycles with
 ├── tests/
 │   ├── conftest.py      # Ensures repo root is on sys.path for pytest
 │   ├── test_core.py     # 22 mocked core tests
-│   └── test_web_and_polish.py  # Web API + edge-case tests
+│   └── test_web_and_polish.py  # 8 web / edge-case tests
 ├── samples/
 │   ├── data_analyst_bangalore/
 │   └── engineer_texas/
@@ -121,6 +127,9 @@ A chain is linear. This task needs **branching** (clarify or not), **cycles with
 ## Setup
 
 ```bash
+git clone https://github.com/Premanand-aiml/talent-market-scout.git
+cd talent-market-scout
+
 python -m venv .venv
 # Windows
 .venv\Scripts\activate
@@ -210,7 +219,7 @@ Each run writes to `--output-dir`:
 pytest -q
 ```
 
-The suite is fully mocked (no live API, no LLM key needed) and covers: parsing (including optional seniority/work-mode/currency), routing, deduplication, salary normalisation (hourly/annual/missing/predicted), skill-variant merging, >200-posting batching, the retry cap, Adzuna success/rate-limit/missing-credential handling, Pydantic validation, confidence threshold enforcement, JSON + Markdown generation, and the FastAPI Web UI endpoints.
+**30 mocked tests** (22 core + 8 web / edge-case tests), all passing in about 7 seconds. The suite needs no live API and no LLM key, and covers: parsing (including optional seniority/work-mode/currency), routing, deduplication, salary normalisation (hourly/annual/missing/predicted), skill-variant merging, >200-posting batching, the retry cap, Adzuna success/rate-limit/missing-credential handling, Pydantic validation, confidence threshold enforcement, JSON + Markdown generation, and the FastAPI Web UI endpoints.
 
 ---
 
@@ -266,7 +275,13 @@ Persistent checkpointer · live FX feed · semantic skill extraction / embedding
 
 ## Security
 
-`.gitignore` excludes `.env`, `*.pdf`, virtualenvs, caches and generated outputs. **No credentials are committed.** Never share your `.env` or the assessment PDF.
+`.gitignore` excludes `.env`, `*.pdf`, virtualenvs, caches and generated outputs. **No credentials are committed.** Never commit your `.env` or API keys.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ---
 
